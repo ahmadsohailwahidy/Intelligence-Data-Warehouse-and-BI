@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Intelligence Dashboard</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#f5f6f8;
+    --panel:#ffffff;
+    --panel-2:#eef1f5;
+    --border:#dde1e8;
+    --text:#1a1d24;
+    --text-dim:#6b7280;
+    --accent:#3b5fe0;
+
+    --openai:#2f9e8f;
+    --anthropic:#c8623f;
+    --google:#3367d6;
+    --deepseek:#7c5cd6;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Segoe UI', Tahoma, Arial, sans-serif;
+    min-height:100vh;
+  }
+  /* ---------- layout ---------- */
+  .app{
+    display:grid;
+    grid-template-columns:240px 1fr;
+    grid-template-rows:64px 1fr;
+    grid-template-areas:
+      "sidebar topbar"
+      "sidebar main";
+    min-height:100vh;
+  }
+  /* ---------- topbar ---------- */
+  .topbar{
+    grid-area:topbar;
+    background:var(--panel);
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 28px;
+  }
+  .topbar h1{
+    font-size:18px;
+    font-weight:700;
+    margin:0;
+    letter-spacing:.2px;
+    color:var(--text);
+  }
+  .topbar .sub{
+    font-size:12px;
+    color:var(--text-dim);
+    margin-right:10px;
+  }
+  .year-select{
+    background:var(--panel);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:8px 14px;
+    border-radius:8px;
+    font-size:13px;
+    cursor:pointer;
+    outline:none;
+    font-weight:600;
+  }
+  .year-select:hover{border-color:var(--accent);}
+
+  /* ---------- sidebar ---------- */
+  .sidebar{
+    grid-area:sidebar;
+    background:var(--panel);
+    border-right:1px solid var(--border);
+    padding:18px 0;
+    overflow-y:auto;
+  }
+  .brand{
+    padding:0 20px 18px;
+    border-bottom:1px solid var(--border);
+    margin-bottom:14px;
+  }
+  .brand .dot{
+    display:inline-block;width:8px;height:8px;border-radius:50%;
+    background:var(--accent); margin-right:6px;
+  }
+  .brand-title{font-size:14px;font-weight:700; color:var(--text);}
+  .brand-sub{font-size:11px;color:var(--text-dim);margin-top:2px;}
+
+  .nav-section-label{
+    font-size:11px;
+    color:var(--text-dim);
+    padding:10px 20px 6px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    font-weight:700;
+  }
+  .nav-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 20px;
+    font-size:13.5px;
+    color:var(--text-dim);
+    cursor:pointer;
+    border-left:3px solid transparent;
+    transition:.15s;
+    font-weight:500;
+  }
+  .nav-item:hover{background:var(--panel-2); color:var(--text);}
+  .nav-item.active{
+    background:var(--panel-2);
+    color:var(--accent);
+    border-left-color:var(--accent);
+    font-weight:700;
+  }
+  .nav-item .ic{font-size:15px; width:18px; text-align:center;}
+
+  /* ---------- main ---------- */
+  .main{
+    grid-area:main;
+    padding:26px 28px 60px;
+    overflow-y:auto;
+  }
+  .page-title{
+    font-size:20px;
+    font-weight:700;
+    margin:0 0 4px;
+  }
+  .page-desc{
+    font-size:13.5px;
+    color:var(--text-dim);
+    margin:0 0 22px;
+  }
+
+  /* ---------- kpi cards ---------- */
+  .kpi-row{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(180px,1fr));
+    gap:14px;
+    margin-bottom:22px;
+  }
+  .kpi-card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:16px 18px;
+    box-shadow:0 1px 2px rgba(0,0,0,.03);
+  }
+  .kpi-value{font-size:26px; font-weight:800; color:var(--text);}
+  .kpi-label{font-size:12.5px; color:var(--text-dim); margin-top:4px; font-weight:600;}
+
+  /* ---------- chart grid ---------- */
+  .grid-2{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:16px;
+    margin-bottom:18px;
+  }
+  .grid-1{margin-bottom:18px;}
+  @media (max-width:1000px){ .grid-2{grid-template-columns:1fr;} }
+
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:18px;
+    box-shadow:0 1px 2px rgba(0,0,0,.03);
+  }
+  .panel h3{
+    font-size:14px;
+    font-weight:700;
+    margin:0 0 12px;
+    color:var(--text);
+  }
+  .panel .chart-wrap{ position:relative; height:280px; }
+
+  /* ---------- table ---------- */
+  table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+  th{
+    text-align:left;
+    color:var(--text-dim);
+    font-weight:700;
+    padding:8px 10px;
+    border-bottom:2px solid var(--border);
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:.3px;
+  }
+  td{
+    padding:9px 10px;
+    border-bottom:1px solid var(--border);
+    color:var(--text);
+  }
+  tr:last-child td{ border-bottom:none; }
+  .pill{
+    display:inline-block;
+    padding:2px 9px;
+    border-radius:999px;
+    font-size:11px;
+    font-weight:700;
+  }
+  .badge-sota{ background:rgba(59,95,224,.12); color:var(--accent); }
+
+  /* company color dots in tables/legends */
+  .co-dot{ display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:6px; }
+  .co-OpenAI{background:var(--openai);}
+  .co-Anthropic{background:var(--anthropic);}
+  .co-Google{background:var(--google);}
+  .co-DeepSeek{background:var(--deepseek);}
+
+  /* ---------- company profile cards ---------- */
+  .company-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+    gap:12px;
+    margin-bottom:20px;
+  }
+  .company-pick{
+    background:var(--panel);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:16px;
+    cursor:pointer;
+    transition:.15s;
+    text-align:center;
+    box-shadow:0 1px 2px rgba(0,0,0,.03);
+  }
+  .company-pick:hover{ border-color:var(--accent); transform:translateY(-2px); }
+  .company-pick.active{ border-color:var(--accent); background:var(--panel-2); }
+  .company-pick .name{ font-weight:700; font-size:14px; margin-top:6px; color:var(--text);}
+  .company-pick .meta{ font-size:11px; color:var(--text-dim); margin-top:2px;}
+
+  /* ---------- empty state ---------- */
+  .empty-state{
+    text-align:center;
+    padding:50px 20px;
+    color:var(--text-dim);
+    font-size:13.5px;
+  }
+  .empty-state .ic{ font-size:30px; margin-bottom:10px; display:block; }
+
+  .loading{
+    text-align:center;
+    padding:60px 0;
+    color:var(--text-dim);
+    font-size:13.5px;
+  }
+
+  ::-webkit-scrollbar{ width:8px; height:8px; }
+  ::-webkit-scrollbar-thumb{ background:var(--border); border-radius:4px; }
+  ::-webkit-scrollbar-track{ background:transparent; }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-title"><span class="dot"></span>AI Intelligence DW</div>
+      <div class="brand-sub">OpenAI · Anthropic · Google · DeepSeek</div>
+    </div>
+
+    <div class="nav-section-label">Analysis</div>
+    <div class="nav-item active" data-page="model-adoption"><span class="ic">⬇</span> Model Adoption</div>
+    <div class="nav-item" data-page="human-preference"><span class="ic">🗳</span> Human Preference</div>
+    <div class="nav-item" data-page="model-performance"><span class="ic">🏆</span> Model Performance</div>
+    <div class="nav-item" data-page="model-categories"><span class="ic">🗂</span> Model Categories</div>
+    <div class="nav-item" data-page="company-influence"><span class="ic">📈</span> Company Influence</div>
+
+    <div class="nav-section-label">Companies</div>
+    <div class="nav-item" data-page="company-profiles"><span class="ic">🏢</span> Company Profiles</div>
+  </aside>
+
+  <!-- ===================== TOPBAR ===================== -->
+  <header class="topbar">
+    <h1 id="topbar-title">Model Adoption</h1>
+    <div id="year-select-wrap" style="display:flex; align-items:center;">
+      <span class="sub">Year:</span>
+      <select id="year-select" class="year-select">
+        <option value="all">All Years (2022–2025)</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="main" id="main-content">
+    <div class="loading">Loading...</div>
+  </main>
+
+</div>
+
+<script>
+const API = "http://localhost:5000/api";
+
+const COMPANY_COLORS = {
+  "OpenAI": "#2f9e8f",
+  "Anthropic": "#c8623f",
+  "Google": "#3367d6",
+  "DeepSeek": "#7c5cd6"
+};
+function coColor(name){ return COMPANY_COLORS[name] || "#3b5fe0"; }
+
+let currentPage = "model-adoption";
+let currentYear = "all";
+let activeCharts = [];   // keep refs so we can destroy before redraw
+let selectedCompany = null;
+
+// These pages are populated from a point-in-time snapshot (HuggingFace
+// API call at ETL run time), not from year-by-year historical data.
+// The year filter doesn't apply to them, so we hide it and always
+// query them with year=all.
+const SNAPSHOT_ONLY_PAGES = ["model-adoption", "model-categories"];
+
+const PAGE_TITLES = {
+  "model-adoption":     "Model Adoption — Popularity & Downloads",
+  "human-preference":   "Human Preference — LMSYS Arena Votes",
+  "model-performance":  "Model Performance — Benchmark Results",
+  "model-categories":   "Model Categories — Use-Case Breakdown",
+  "company-influence":  "Company Influence — Market Impact",
+  "company-profiles":   "Company Profiles"
+};
+
+// ---------------------------------------------------------------
+// Bootstrapping
+// ---------------------------------------------------------------
+async function init(){
+  await loadYears();
+  bindNav();
+  document.getElementById("year-select").addEventListener("change", e=>{
+    currentYear = e.target.value;
+    renderPage(currentPage);
+  });
+  renderPage(currentPage);
+}
+
+async function loadYears(){
+  try{
+    const res = await fetch(`${API}/years`);
+    const years = await res.json();
+    const sel = document.getElementById("year-select");
+    years.forEach(y=>{
+      const opt = document.createElement("option");
+      opt.value = y; opt.textContent = y;
+      sel.appendChild(opt);
+    });
+  }catch(e){ console.error("Could not load years", e); }
+}
+
+function bindNav(){
+  document.querySelectorAll(".nav-item").forEach(item=>{
+    item.addEventListener("click", ()=>{
+      document.querySelectorAll(".nav-item").forEach(i=>i.classList.remove("active"));
+      item.classList.add("active");
+      currentPage = item.dataset.page;
+      document.getElementById("topbar-title").textContent = PAGE_TITLES[currentPage];
+      updateYearSelectorVisibility();
+      renderPage(currentPage);
+    });
+  });
+  updateYearSelectorVisibility();
+}
+
+function updateYearSelectorVisibility(){
+  const wrap = document.getElementById("year-select-wrap");
+  wrap.style.display = SNAPSHOT_ONLY_PAGES.includes(currentPage) ? "none" : "flex";
+}
+
+function destroyCharts(){
+  activeCharts.forEach(c=>c.destroy());
+  activeCharts = [];
+}
+
+function setMain(html){
+  document.getElementById("main-content").innerHTML = html;
+}
+
+function emptyState(msg){
+  return `<div class="empty-state"><span class="ic">∅</span>${msg}</div>`;
+}
+
+async function getJSON(url){
+  const res = await fetch(url);
+  if(!res.ok) throw new Error("API error " + res.status);
+  return res.json();
+}
+
+function fmtNum(n){
+  if(n === null || n === undefined) return "—";
+  n = Number(n);
+  if (Math.abs(n) >= 1e9) return (n/1e9).toFixed(2) + "B";
+  if (Math.abs(n) >= 1e6) return (n/1e6).toFixed(2) + "M";
+  if (Math.abs(n) >= 1e3) return (n/1e3).toFixed(1) + "K";
+  return n.toLocaleString();
+}
+function fmtPct(n){ return (n===null||n===undefined) ? "—" : Number(n).toFixed(1) + "%"; }
+
+// ---------------------------------------------------------------
+// Router
+// ---------------------------------------------------------------
+async function renderPage(page){
+  setMain(`<div class="loading">Loading data...</div>`);
+  destroyCharts();
+  try{
+    if(page === "model-adoption")    await renderModelAdoption();
+    if(page === "human-preference")  await renderHumanPreference();
+    if(page === "model-performance") await renderModelPerformance();
+    if(page === "model-categories")  await renderModelCategories();
+    if(page === "company-influence")await renderCompanyInfluence();
+    if(page === "company-profiles") await renderCompanyProfiles();
+  }catch(err){
+    console.error(err);
+    setMain(emptyState("Error loading data — make sure app.py is running and the database is connected."));
+  }
+}
+
+// ---------------------------------------------------------------
+// 1. MODEL ADOPTION
+// ---------------------------------------------------------------
+async function renderModelAdoption(){
+  const data = await getJSON(`${API}/model-adoption?year=all`);
+  const k = data.kpis || {};
+
+  let html = `
+    <p class="page-desc">Downloads, likes, and popularity trends from HuggingFace and GitHub</p>
+    <p class="page-desc" style="margin-top:-14px; font-size:12px;">📌 This view reflects a live snapshot at data-collection time (HuggingFace doesn't expose historical yearly downloads) — the year filter doesn't apply here.</p>
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="kpi-value">${fmtNum(k.total_downloads)}</div><div class="kpi-label">Total Downloads</div></div>
+      <div class="kpi-card"><div class="kpi-value">${fmtNum(k.total_likes)}</div><div class="kpi-label">Total Likes</div></div>
+      <div class="kpi-card"><div class="kpi-value">${fmtNum(k.active_models)}</div><div class="kpi-label">Active Models</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="panel"><h3>Download Trend by Company</h3><div class="chart-wrap"><canvas id="c-trend"></canvas></div></div>
+      <div class="panel"><h3>Total Downloads by Company</h3><div class="chart-wrap"><canvas id="c-bycompany"></canvas></div></div>
+    </div>
+    <div class="panel grid-1">
+      <h3>Most Popular Models (Top 10)</h3>
+      ${ data.top_models.length ? renderTopModelsTable(data.top_models) : emptyState("No data available for this year") }
+    </div>
+  `;
+  setMain(html);
+
+  if(data.by_company.length){
+    activeCharts.push(new Chart(document.getElementById("c-bycompany"), {
+      type:"bar",
+      data:{
+        labels:data.by_company.map(r=>r.company_name),
+        datasets:[{ label:"Downloads", data:data.by_company.map(r=>r.downloads),
+          backgroundColor:data.by_company.map(r=>coColor(r.company_name)), borderRadius:6 }]
+      },
+      options: baseBarOptions()
+    }));
+  } else { document.getElementById("c-bycompany").parentElement.innerHTML = emptyState("No data available"); }
+
+  if(data.trend.length){
+    const grouped = groupByCompanyTrend(data.trend, "downloads");
+    activeCharts.push(new Chart(document.getElementById("c-trend"), {
+      type:"line",
+      data:{ labels: grouped.labels, datasets: grouped.datasets },
+      options: baseLineOptions()
+    }));
+  } else { document.getElementById("c-trend").parentElement.innerHTML = emptyState("No data available"); }
+}
+
+function renderTopModelsTable(rows){
+  return `<table><thead><tr>
+    <th>Model</th><th>Company</th><th>Category</th><th>Downloads</th><th>Likes</th>
+  </tr></thead><tbody>
+  ${rows.map(r=>`<tr>
+    <td>${r.model_name}</td>
+    <td><span class="co-dot co-${r.company_name}"></span>${r.company_name}</td>
+    <td>${r.model_category||"—"}</td>
+    <td>${fmtNum(r.downloads)}</td>
+    <td>${fmtNum(r.likes)}</td>
+  </tr>`).join("")}
+  </tbody></table>`;
+}
+
+// ---------------------------------------------------------------
+// 2. HUMAN PREFERENCE
+// ---------------------------------------------------------------
+async function renderHumanPreference(){
+  const data = await getJSON(`${API}/human-preference?year=${currentYear}`);
+  const k = data.kpis || {};
+
+  let html = `
+    <p class="page-desc">Direct user votes and Elo ratings from LMSYS Chatbot Arena</p>
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="kpi-value">${fmtNum(k.top_elo)}</div><div class="kpi-label">Top Elo Rating</div></div>
+      <div class="kpi-card"><div class="kpi-value">${fmtNum(k.total_votes)}</div><div class="kpi-label">Total Votes</div></div>
+      <div class="kpi-card"><div class="kpi-value">${fmtNum(k.models_tracked)}</div><div class="kpi-label">Models Tracked</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="panel"><h3>Elo Rating Trend by Company</h3><div class="chart-wrap"><canvas id="c-elotrend"></canvas></div></div>
+      <div class="panel"><h3>Current Leaderboard (Top 10)</h3>
+        ${ data.leaderboard.length ? renderEloTable(data.leaderboard) : emptyState("No data available") }
+      </div>
+    </div>
+  `;
+  setMain(html);
+
+  if(data.trend.length){
+    const grouped = groupByCompanyTrend(data.trend, "top_elo", "quarter_name");
+    activeCharts.push(new Chart(document.getElementById("c-elotrend"), {
+      type:"line",
+      data:{ labels: grouped.labels, datasets: grouped.datasets },
+      options: baseLineOptions()
+    }));
+  } else { document.getElementById("c-elotrend").parentElement.innerHTML = emptyState("No data available"); }
+}
+
+function renderEloTable(rows){
+  return `<table><thead><tr>
+    <th>#</th><th>Model</th><th>Company</th><th>Elo</th><th>Win %</th>
+  </tr></thead><tbody>
+  ${rows.map((r,i)=>`<tr>
+    <td>${i+1}</td>
+    <td>${r.model_name}</td>
+    <td><span class="co-dot co-${r.company_name}"></span>${r.company_name}</td>
+    <td>${Math.round(r.elo_rating)}</td>
+    <td>${fmtPct(r.win_rate_pct*100)}</td>
+  </tr>`).join("")}
+  </tbody></table>`;
+}
+
+// ---------------------------------------------------------------
+// 3. MODEL PERFORMANCE
+// ---------------------------------------------------------------
+async function renderModelPerformance(){
+  const data = await getJSON(`${API}/model-performance?year=${currentYear}`);
+  const k = data.kpis || {};
+
+  let html = `
+    <p class="page-desc">Model rank and score on standard benchmarks (Papers with Code)</p>
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="kpi-value">${fmtNum(k.sota_count)}</div><div class="kpi-label">SOTA Records</div></div>
+      <div class="kpi-card"><div class="kpi-value">${fmtNum(k.models_tested)}</div><div class="kpi-label">Models Tested</div></div>
+      <div class="kpi-card"><div class="kpi-value">${fmtNum(k.benchmarks_used)}</div><div class="kpi-label">Benchmarks Used</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="panel"><h3>Model Score Comparison on MMLU</h3><div class="chart-wrap"><canvas id="c-bench"></canvas></div></div>
+      <div class="panel"><h3>SOTA Models (State of the Art)</h3>
+        ${ data.sota_models.length ? renderSotaTable(data.sota_models) : emptyState("No SOTA data available") }
+      </div>
+    </div>
+  `;
+  setMain(html);
+
+  // Use MMLU if present, otherwise the first available benchmark
+  const benchName = data.scores.find(s=>s.benchmark_name === "MMLU") ? "MMLU"
+                     : (data.scores[0] ? data.scores[0].benchmark_name : null);
+  const filtered = benchName ? data.scores.filter(s=>s.benchmark_name===benchName) : [];
+
+  if(filtered.length){
+    // Take top score per model (avoid duplicate bars for same model across dates)
+    const byModel = {};
+    filtered.forEach(r=>{
+      if(!byModel[r.model_name] || byModel[r.model_name].score < r.score) byModel[r.model_name] = r;
+    });
+    const rows = Object.values(byModel).sort((a,b)=>b.score-a.score).slice(0,10);
+    activeCharts.push(new Chart(document.getElementById("c-bench"), {
+      type:"bar",
+      data:{
+        labels: rows.map(r=>r.model_name),
+        datasets:[{ label:benchName, data:rows.map(r=>r.score),
+          backgroundColor: rows.map(r=>coColor(r.company_name)), borderRadius:6 }]
+      },
+      options: { ...baseBarOptions(), indexAxis:'y' }
+    }));
+  } else {
+    document.getElementById("c-bench").parentElement.innerHTML = emptyState("No data available");
+  }
+}
+
+function renderSotaTable(rows){
+  return `<table><thead><tr>
+    <th>Model</th><th>Company</th><th>Benchmark</th><th>Score</th>
+  </tr></thead><tbody>
+  ${rows.map(r=>`<tr>
+    <td>${r.model_name}</td>
+    <td><span class="co-dot co-${r.company_name}"></span>${r.company_name}</td>
+    <td>${r.benchmark_name}</td>
+    <td><span class="pill badge-sota">${r.score}</span></td>
+  </tr>`).join("")}
+  </tbody></table>`;
+}
+
+// ---------------------------------------------------------------
+// 4. MODEL CATEGORIES
+// ---------------------------------------------------------------
+async function renderModelCategories(){
+  const data = await getJSON(`${API}/model-categories?year=all`);
+  const k = data.kpis || {};
+
+  let html = `
+    <p class="page-desc">Model breakdown by use case: Coding, Reasoning, Chat, Research, Vision, Multimodal</p>
+    <p class="page-desc" style="margin-top:-14px; font-size:12px;">📌 This view reflects a live snapshot at data-collection time — the year filter doesn't apply here.</p>
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="kpi-value">${fmtNum(k.categories_used)}</div><div class="kpi-label">Active Categories</div></div>
+      <div class="kpi-card"><div class="kpi-value">${fmtNum(k.models_tagged)}</div><div class="kpi-label">Models Tagged</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="panel"><h3>Model Count by Category</h3><div class="chart-wrap"><canvas id="c-cat"></canvas></div></div>
+      <div class="panel"><h3>Top Model per Category</h3>
+        ${ data.top_per_category.length ? renderTopCategoryTable(data.top_per_category) : emptyState("No data available") }
+      </div>
+    </div>
+  `;
+  setMain(html);
+
+  if(data.by_category.length){
+    activeCharts.push(new Chart(document.getElementById("c-cat"), {
+      type:"doughnut",
+      data:{
+        labels:data.by_category.map(r=>r.category_name),
+        datasets:[{ data:data.by_category.map(r=>r.model_count),
+          backgroundColor:["#3b5fe0","#2f9e8f","#c8623f","#3367d6","#7c5cd6","#e0a937","#d1567e","#34b7a3"] }]
+      },
+      options: baseDoughnutOptions()
+    }));
+  } else { document.getElementById("c-cat").parentElement.innerHTML = emptyState("No data available"); }
+}
+
+function renderTopCategoryTable(rows){
+  return `<table><thead><tr>
+    <th>Category</th><th>Top Model</th><th>Company</th>
+  </tr></thead><tbody>
+  ${rows.map(r=>`<tr>
+    <td>${r.category_name}</td>
+    <td>${r.model_name}</td>
+    <td><span class="co-dot co-${r.company_name}"></span>${r.company_name}</td>
+  </tr>`).join("")}
+  </tbody></table>`;
+}
+
+// ---------------------------------------------------------------
+// 5. COMPANY INFLUENCE
+// ---------------------------------------------------------------
+async function renderCompanyInfluence(){
+  const data = await getJSON(`${API}/company-influence?year=${currentYear}`);
+  const k = data.kpis || {};
+
+  let html = `
+    <p class="page-desc">Market share, user preference, and influence score for each company over time</p>
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="kpi-value">${fmtNum(k.companies_tracked)}</div><div class="kpi-label">Companies Tracked</div></div>
+      <div class="kpi-card"><div class="kpi-value">${fmtNum(k.top_score)}</div><div class="kpi-label">Top Influence Score</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="panel"><h3>Influence Score Trend</h3><div class="chart-wrap"><canvas id="c-inftrend"></canvas></div></div>
+      <div class="panel"><h3>Current Company Ranking</h3>
+        ${ data.ranking.length ? renderInfluenceTable(data.ranking) : emptyState("No data available") }
+      </div>
+    </div>
+  `;
+  setMain(html);
+
+  if(data.share_trend.length){
+    const grouped = groupByCompanyTrend(data.share_trend, "influence_score", "quarter_name");
+    activeCharts.push(new Chart(document.getElementById("c-inftrend"), {
+      type:"line",
+      data:{ labels: grouped.labels, datasets: grouped.datasets },
+      options: baseLineOptions()
+    }));
+  } else { document.getElementById("c-inftrend").parentElement.innerHTML = emptyState("No data available"); }
+}
+
+function renderInfluenceTable(rows){
+  return `<table><thead><tr>
+    <th>#</th><th>Company</th><th>Influence Score</th><th>Model Count</th><th>Growth</th>
+  </tr></thead><tbody>
+  ${rows.map((r,i)=>`<tr>
+    <td>${i+1}</td>
+    <td><span class="co-dot co-${r.company_name}"></span>${r.company_name}</td>
+    <td>${fmtNum(r.influence_score)}</td>
+    <td>${fmtNum(r.active_models_count)}</td>
+    <td>${fmtPct(r.influence_growth_pct)}</td>
+  </tr>`).join("")}
+  </tbody></table>`;
+}
+
+// ---------------------------------------------------------------
+// 6. COMPANY PROFILES
+// ---------------------------------------------------------------
+async function renderCompanyProfiles(){
+  const companies = await getJSON(`${API}/companies`);
+  const inScope = companies.filter(c=>["OpenAI","Anthropic","Google","DeepSeek"].includes(c.company_name));
+
+  let html = `
+    <p class="page-desc">Click a company to see its full profile</p>
+    <div class="company-grid">
+      ${inScope.map(c=>`
+        <div class="company-pick" data-company="${c.company_name}">
+          <span class="co-dot co-${c.company_name}"></span>
+          <div class="name">${c.company_name}</div>
+          <div class="meta">${c.country} · ${c.founded_year}</div>
+        </div>
+      `).join("")}
+    </div>
+    <div id="profile-detail"></div>
+  `;
+  setMain(html);
+
+  document.querySelectorAll(".company-pick").forEach(card=>{
+    card.addEventListener("click", ()=>{
+      document.querySelectorAll(".company-pick").forEach(c=>c.classList.remove("active"));
+      card.classList.add("active");
+      selectedCompany = card.dataset.company;
+      renderCompanyProfileDetail(selectedCompany);
+    });
+  });
+
+  // auto-select first company
+  if(inScope.length){
+    document.querySelector(".company-pick").classList.add("active");
+    selectedCompany = inScope[0].company_name;
+    renderCompanyProfileDetail(selectedCompany);
+  }
+}
+
+async function renderCompanyProfileDetail(companyName){
+  const box = document.getElementById("profile-detail");
+  box.innerHTML = `<div class="loading">Loading ${companyName} profile...</div>`;
+
+  let data;
+  try{
+    data = await getJSON(`${API}/company-profile/${encodeURIComponent(companyName)}?year=${currentYear}`);
+  }catch(e){
+    box.innerHTML = emptyState("Error loading company profile");
+    return;
+  }
+
+  const ms = data.market_share || {};
+  const top = data.top_model;
+
+  box.innerHTML = `
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="kpi-value">${fmtNum(data.model_count)}</div><div class="kpi-label">Model Count</div></div>
+      <div class="kpi-card"><div class="kpi-value">${top ? top.model_name : "—"}</div><div class="kpi-label">Most Popular Model</div></div>
+      <div class="kpi-card"><div class="kpi-value">${fmtNum(ms.influence_score)}</div><div class="kpi-label">Influence Score</div></div>
+      <div class="kpi-card"><div class="kpi-value">${ms.influence_rank ? "#"+ms.influence_rank : "—"}</div><div class="kpi-label">Market Rank</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="panel"><h3>Yearly Download Growth</h3><div class="chart-wrap"><canvas id="c-profile-growth"></canvas></div></div>
+      <div class="panel"><h3>Comparison with Competitors (Influence Score)</h3><div class="chart-wrap"><canvas id="c-profile-compare"></canvas></div></div>
+    </div>
+    <div class="panel grid-1">
+      <h3>Benchmark Performance</h3>
+      ${ data.performance.length ? renderPerfTable(data.performance) : emptyState("No performance data available") }
+    </div>
+  `;
+
+  if(data.yearly_growth.length){
+    activeCharts.push(new Chart(document.getElementById("c-profile-growth"), {
+      type:"bar",
+      data:{
+        labels:data.yearly_growth.map(r=>r.year),
+        datasets:[{ label:"Downloads", data:data.yearly_growth.map(r=>r.downloads),
+          backgroundColor: coColor(companyName), borderRadius:6 }]
+      },
+      options: baseBarOptions()
+    }));
+  } else { document.getElementById("c-profile-growth").parentElement.innerHTML = emptyState("No data available"); }
+
+  if(data.competitors.length){
+    activeCharts.push(new Chart(document.getElementById("c-profile-compare"), {
+      type:"bar",
+      data:{
+        labels:data.competitors.map(r=>r.company_name),
+        datasets:[{ label:"Influence Score", data:data.competitors.map(r=>r.influence_score),
+          backgroundColor:data.competitors.map(r=>coColor(r.company_name)), borderRadius:6 }]
+      },
+      options: baseBarOptions()
+    }));
+  } else { document.getElementById("c-profile-compare").parentElement.innerHTML = emptyState("No data available"); }
+}
+
+function renderPerfTable(rows){
+  return `<table><thead><tr>
+    <th>Benchmark</th><th>Avg Score</th><th>Best Score</th><th>SOTA</th>
+  </tr></thead><tbody>
+  ${rows.map(r=>`<tr>
+    <td>${r.benchmark_name}</td>
+    <td>${Number(r.avg_score).toFixed(1)}</td>
+    <td>${Number(r.best_score).toFixed(1)}</td>
+    <td>${r.sota_count > 0 ? `<span class="pill badge-sota">${r.sota_count}</span>` : "—"}</td>
+  </tr>`).join("")}
+  </tbody></table>`;
+}
+
+// ---------------------------------------------------------------
+// Chart helpers
+// ---------------------------------------------------------------
+function groupByCompanyTrend(rows, valueKey, periodKey){
+  // rows have year + (month_name or quarter_name) + company_name + valueKey
+  const periodField = periodKey || "month_name";
+  const labelsSet = [];
+  const byCompany = {};
+
+  rows.forEach(r=>{
+    const label = periodField === "quarter_name" ? `${r.year} ${r.quarter_name}` : `${r.year}-${r.month}`;
+    if(!labelsSet.includes(label)) labelsSet.push(label);
+    byCompany[r.company_name] = byCompany[r.company_name] || {};
+    byCompany[r.company_name][label] = r[valueKey];
+  });
+
+  const datasets = Object.keys(byCompany).map(co=>({
+    label: co,
+    data: labelsSet.map(l => byCompany[co][l] ?? null),
+    borderColor: coColor(co),
+    backgroundColor: coColor(co),
+    tension:.3,
+    spanGaps:true
+  }));
+
+  return { labels: labelsSet, datasets };
+}
+
+function baseBarOptions(){
+  return {
+    responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{ display:false }, tooltip:{} },
+    scales:{
+      x:{ ticks:{ color:"#6b7280", font:{size:11} }, grid:{ color:"#e7eaf0", display:false } },
+      y:{ ticks:{ color:"#6b7280", font:{size:11} }, grid:{ color:"#e7eaf0" } }
+    }
+  };
+}
+function baseLineOptions(){
+  return {
+    responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{ position:"bottom", labels:{ color:"#1a1d24", font:{size:11, weight:600} } }, tooltip:{} },
+    scales:{
+      x:{ ticks:{ color:"#6b7280", font:{size:10} }, grid:{ color:"#e7eaf0", display:false } },
+      y:{ ticks:{ color:"#6b7280", font:{size:11} }, grid:{ color:"#e7eaf0" } }
+    }
+  };
+}
+function baseDoughnutOptions(){
+  return {
+    responsive:true, maintainAspectRatio:false,
+    plugins:{ legend:{ position:"bottom", labels:{ color:"#1a1d24", font:{size:11, weight:600} } } }
+  };
+}
+
+init();
+</script>
+</body>
+</html>

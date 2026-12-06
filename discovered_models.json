@@ -1,0 +1,1407 @@
+{
+  "OpenAI": [
+    {
+      "hf_id": "openai/clip-vit-base-patch32",
+      "downloads": 23569108,
+      "likes": 963,
+      "pipeline": "zero-shot-image-classification"
+    },
+    {
+      "hf_id": "openai/clip-vit-large-patch14",
+      "downloads": 11660191,
+      "likes": 2038,
+      "pipeline": "zero-shot-image-classification"
+    },
+    {
+      "hf_id": "openai/whisper-large-v3-turbo",
+      "downloads": 7752550,
+      "likes": 3108,
+      "pipeline": "automatic-speech-recognition"
+    },
+    {
+      "hf_id": "openai/gpt-oss-20b",
+      "downloads": 6950709,
+      "likes": 4722,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "openai/whisper-base",
+      "downloads": 6528138,
+      "likes": 272,
+      "pipeline": "automatic-speech-recognition"
+    },
+    {
+      "hf_id": "openai/whisper-large-v3",
+      "downloads": 5881094,
+      "likes": 5856,
+      "pipeline": "automatic-speech-recognition"
+    },
+    {
+      "hf_id": "openai/gpt-oss-120b",
+      "downloads": 4089743,
+      "likes": 4910,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "openai/whisper-small",
+      "downloads": 2656246,
+      "likes": 569,
+      "pipeline": "automatic-speech-recognition"
+    },
+    {
+      "hf_id": "openai/clip-vit-large-patch14-336",
+      "downloads": 2520360,
+      "likes": 307,
+      "pipeline": "zero-shot-image-classification"
+    },
+    {
+      "hf_id": "openai/whisper-tiny",
+      "downloads": 1942073,
+      "likes": 434,
+      "pipeline": "automatic-speech-recognition"
+    },
+    {
+      "hf_id": "openai/clip-vit-base-patch16",
+      "downloads": 1474112,
+      "likes": 163,
+      "pipeline": "zero-shot-image-classification"
+    },
+    {
+      "hf_id": "openai/whisper-medium",
+      "downloads": 455964,
+      "likes": 285,
+      "pipeline": "automatic-speech-recognition"
+    },
+    {
+      "hf_id": "openai/privacy-filter",
+      "downloads": 303193,
+      "likes": 1663,
+      "pipeline": "token-classification"
+    },
+    {
+      "hf_id": "openai/whisper-large-v2",
+      "downloads": 99640,
+      "likes": 1800,
+      "pipeline": "automatic-speech-recognition"
+    },
+    {
+      "hf_id": "openai/gpt-oss-safeguard-20b",
+      "downloads": 96680,
+      "likes": 234,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "openai/whisper-tiny.en",
+      "downloads": 67950,
+      "likes": 116,
+      "pipeline": "automatic-speech-recognition"
+    },
+    {
+      "hf_id": "openai/whisper-medium.en",
+      "downloads": 40239,
+      "likes": 59,
+      "pipeline": "automatic-speech-recognition"
+    },
+    {
+      "hf_id": "openai/whisper-small.en",
+      "downloads": 35947,
+      "likes": 59,
+      "pipeline": "automatic-speech-recognition"
+    },
+    {
+      "hf_id": "openai/whisper-large",
+      "downloads": 34654,
+      "likes": 547,
+      "pipeline": "automatic-speech-recognition"
+    },
+    {
+      "hf_id": "openai/whisper-base.en",
+      "downloads": 30855,
+      "likes": 43,
+      "pipeline": "automatic-speech-recognition"
+    },
+    {
+      "hf_id": "openai/gpt-oss-safeguard-120b",
+      "downloads": 8018,
+      "likes": 98,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "openai/shap-e",
+      "downloads": 2974,
+      "likes": 276,
+      "pipeline": "text-to-3d"
+    },
+    {
+      "hf_id": "openai/imagegpt-small",
+      "downloads": 1336,
+      "likes": 32,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "openai/shap-e-img2img",
+      "downloads": 891,
+      "likes": 58,
+      "pipeline": "image-to-image"
+    },
+    {
+      "hf_id": "openai/consistency-decoder",
+      "downloads": 410,
+      "likes": 53,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "openai/imagegpt-large",
+      "downloads": 322,
+      "likes": 42,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "openai/imagegpt-medium",
+      "downloads": 257,
+      "likes": 13,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "openai/circuit-sparsity",
+      "downloads": 171,
+      "likes": 208,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "openai/jukebox-5b-lyrics",
+      "downloads": 113,
+      "likes": 42,
+      "pipeline": "feature-extraction"
+    },
+    {
+      "hf_id": "openai/jukebox-1b-lyrics",
+      "downloads": 91,
+      "likes": 21,
+      "pipeline": "feature-extraction"
+    },
+    {
+      "hf_id": "openai/diffusers-cd_imagenet64_l2",
+      "downloads": 52,
+      "likes": 7,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "openai/diffusers-ct_imagenet64",
+      "downloads": 41,
+      "likes": 7,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "openai/diffusers-cd_bedroom256_l2",
+      "downloads": 20,
+      "likes": 3,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "openai/diffusers-cd_cat256_lpips",
+      "downloads": 12,
+      "likes": 4,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "openai/diffusers-cd_bedroom256_lpips",
+      "downloads": 12,
+      "likes": 4,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "openai/diffusers-ct_bedroom256",
+      "downloads": 8,
+      "likes": 4,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "openai/diffusers-cd_cat256_l2",
+      "downloads": 7,
+      "likes": 2,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "openai/diffusers-cd_imagenet64_lpips",
+      "downloads": 6,
+      "likes": 2,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "openai/diffusers-ct_cat256",
+      "downloads": 5,
+      "likes": 4,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "openai-community/gpt2",
+      "downloads": 13361634,
+      "likes": 3311,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "openai-community/gpt2-large",
+      "downloads": 2056790,
+      "likes": 353,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "openai-community/roberta-base-openai-detector",
+      "downloads": 1003498,
+      "likes": 134,
+      "pipeline": "text-classification"
+    },
+    {
+      "hf_id": "openai-community/gpt2-medium",
+      "downloads": 349956,
+      "likes": 205,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "openai-community/openai-gpt",
+      "downloads": 265643,
+      "likes": 296,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "openai-community/gpt2-xl",
+      "downloads": 199965,
+      "likes": 380,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "openai-community/roberta-large-openai-detector",
+      "downloads": 4868,
+      "likes": 30,
+      "pipeline": "text-classification"
+    }
+  ],
+  "Anthropic": [],
+  "Google": [
+    {
+      "hf_id": "google/electra-base-discriminator",
+      "downloads": 42744872,
+      "likes": 127,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "google/gemma-4-26B-A4B-it",
+      "downloads": 13063101,
+      "likes": 1177,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "google/gemma-4-31B-it",
+      "downloads": 11333838,
+      "likes": 3052,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "google/gemma-3-270m",
+      "downloads": 7890776,
+      "likes": 1037,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "google/gemma-4-E4B-it",
+      "downloads": 6163791,
+      "likes": 1281,
+      "pipeline": "any-to-any"
+    },
+    {
+      "hf_id": "google/vit-base-patch16-224",
+      "downloads": 5835090,
+      "likes": 979,
+      "pipeline": "image-classification"
+    },
+    {
+      "hf_id": "google/gemma-3-1b-it",
+      "downloads": 2536337,
+      "likes": 1017,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "google/gemma-4-E2B-it",
+      "downloads": 2363696,
+      "likes": 772,
+      "pipeline": "any-to-any"
+    },
+    {
+      "hf_id": "google/gemma-3-12b-it",
+      "downloads": 2252542,
+      "likes": 761,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "google/gemma-4-12B-it",
+      "downloads": 1991703,
+      "likes": 1151,
+      "pipeline": "any-to-any"
+    },
+    {
+      "hf_id": "google/vit-base-patch16-224-in21k",
+      "downloads": 1876594,
+      "likes": 411,
+      "pipeline": "image-feature-extraction"
+    },
+    {
+      "hf_id": "google/gemma-4-12B-it-qat-w4a16-ct",
+      "downloads": 1578732,
+      "likes": 30,
+      "pipeline": "any-to-any"
+    },
+    {
+      "hf_id": "google/siglip-so400m-patch14-384",
+      "downloads": 1570575,
+      "likes": 677,
+      "pipeline": "zero-shot-image-classification"
+    },
+    {
+      "hf_id": "google/gemma-3-4b-it",
+      "downloads": 1567038,
+      "likes": 1375,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "google/embeddinggemma-300m",
+      "downloads": 1565140,
+      "likes": 1739,
+      "pipeline": "sentence-similarity"
+    },
+    {
+      "hf_id": "google/mobilebert-uncased",
+      "downloads": 1523307,
+      "likes": 74,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "google/flan-t5-base",
+      "downloads": 1491423,
+      "likes": 1084,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "google/siglip-base-patch16-224",
+      "downloads": 1441287,
+      "likes": 84,
+      "pipeline": "zero-shot-image-classification"
+    },
+    {
+      "hf_id": "google/owlv2-base-patch16-ensemble",
+      "downloads": 1378104,
+      "likes": 124,
+      "pipeline": "zero-shot-object-detection"
+    },
+    {
+      "hf_id": "google/fnet-base",
+      "downloads": 1289574,
+      "likes": 18,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "google/gemma-3-27b-it",
+      "downloads": 1176876,
+      "likes": 1982,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "google/diffusiongemma-26B-A4B-it",
+      "downloads": 948996,
+      "likes": 1053,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "google/siglip2-so400m-patch16-naflex",
+      "downloads": 937738,
+      "likes": 74,
+      "pipeline": "zero-shot-image-classification"
+    },
+    {
+      "hf_id": "google/siglip2-base-patch16-naflex",
+      "downloads": 795580,
+      "likes": 35,
+      "pipeline": "zero-shot-image-classification"
+    },
+    {
+      "hf_id": "google/siglip2-so400m-patch16-256",
+      "downloads": 794432,
+      "likes": 5,
+      "pipeline": "zero-shot-image-classification"
+    },
+    {
+      "hf_id": "google/siglip2-giant-opt-patch16-384",
+      "downloads": 679903,
+      "likes": 43,
+      "pipeline": "zero-shot-image-classification"
+    },
+    {
+      "hf_id": "google/siglip2-so400m-patch14-384",
+      "downloads": 673676,
+      "likes": 90,
+      "pipeline": "zero-shot-image-classification"
+    },
+    {
+      "hf_id": "google/canine-c",
+      "downloads": 654203,
+      "likes": 35,
+      "pipeline": "feature-extraction"
+    },
+    {
+      "hf_id": "google/flan-t5-small",
+      "downloads": 631656,
+      "likes": 481,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "google/medgemma-27b-it",
+      "downloads": 626655,
+      "likes": 370,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "google/gemma-4-31B-it-qat-w4a16-ct",
+      "downloads": 578111,
+      "likes": 29,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "google/gemma-4-31B-it-assistant",
+      "downloads": 550063,
+      "likes": 306,
+      "pipeline": "any-to-any"
+    },
+    {
+      "hf_id": "google/gemma-4-E4B",
+      "downloads": 545250,
+      "likes": 326,
+      "pipeline": "any-to-any"
+    },
+    {
+      "hf_id": "google/electra-small-discriminator",
+      "downloads": 544792,
+      "likes": 38,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "google/gemma-4-12B-it-qat-q4_0-gguf",
+      "downloads": 510312,
+      "likes": 186,
+      "pipeline": "any-to-any"
+    },
+    {
+      "hf_id": "google/gemma-4-31B",
+      "downloads": 494150,
+      "likes": 427,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "google/medgemma-1.5-4b-it",
+      "downloads": 469848,
+      "likes": 690,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "google/flan-t5-large",
+      "downloads": 453221,
+      "likes": 888,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "google/gemma-2-2b-it",
+      "downloads": 393272,
+      "likes": 1398,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "google/siglip2-base-patch16-224",
+      "downloads": 375794,
+      "likes": 109,
+      "pipeline": "zero-shot-image-classification"
+    },
+    {
+      "hf_id": "google/gemma-3n-E2B-it",
+      "downloads": 369012,
+      "likes": 304,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "google/gemma-4-26B-A4B",
+      "downloads": 367589,
+      "likes": 323,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "google/gemma-2-9b-it",
+      "downloads": 364740,
+      "likes": 832,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "google/gemma-4-E2B",
+      "downloads": 346391,
+      "likes": 359,
+      "pipeline": "any-to-any"
+    },
+    {
+      "hf_id": "google/gemma-4-E4B-it-assistant",
+      "downloads": 337237,
+      "likes": 112,
+      "pipeline": "any-to-any"
+    },
+    {
+      "hf_id": "google/paligemma-3b-pt-224",
+      "downloads": 328673,
+      "likes": 485,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "google/gemma-4-12B",
+      "downloads": 324959,
+      "likes": 600,
+      "pipeline": "any-to-any"
+    },
+    {
+      "hf_id": "google/gemma-4-26B-A4B-it-qat-q4_0-gguf",
+      "downloads": 301366,
+      "likes": 79,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "google/gemma-4-E2B-it-qat-q4_0-gguf",
+      "downloads": 296935,
+      "likes": 55,
+      "pipeline": "any-to-any"
+    },
+    {
+      "hf_id": "google/pegasus-xsum",
+      "downloads": 296697,
+      "likes": 220,
+      "pipeline": "summarization"
+    },
+    {
+      "hf_id": "google/mt5-small",
+      "downloads": 292823,
+      "likes": 189,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "google/byt5-small",
+      "downloads": 286319,
+      "likes": 99,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "google/bert_uncased_L-2_H-128_A-2",
+      "downloads": 266157,
+      "likes": 34,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "google/gemma-2-2b",
+      "downloads": 264809,
+      "likes": 664,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "google/bigbird-roberta-base",
+      "downloads": 258927,
+      "likes": 62,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "google/gemma-4-26B-A4B-it-assistant",
+      "downloads": 258624,
+      "likes": 164,
+      "pipeline": "any-to-any"
+    },
+    {
+      "hf_id": "google/gemma-4-31B-it-qat-q4_0-gguf",
+      "downloads": 250842,
+      "likes": 78,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "google/gemma-4-E4B-it-qat-q4_0-gguf",
+      "downloads": 250542,
+      "likes": 69,
+      "pipeline": "any-to-any"
+    },
+    {
+      "hf_id": "google/paligemma-3b-ft-cococap-448",
+      "downloads": 243057,
+      "likes": 3,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "google/siglip2-base-patch16-256",
+      "downloads": 242228,
+      "likes": 11,
+      "pipeline": "zero-shot-image-classification"
+    },
+    {
+      "hf_id": "google/medgemma-4b-it",
+      "downloads": 221367,
+      "likes": 987,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "google/paligemma-3b-mix-224",
+      "downloads": 217674,
+      "likes": 100,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "google/madlad400-3b-mt",
+      "downloads": 198474,
+      "likes": 208,
+      "pipeline": "translation"
+    },
+    {
+      "hf_id": "google/siglip2-so400m-patch16-512",
+      "downloads": 195504,
+      "likes": 46,
+      "pipeline": "zero-shot-image-classification"
+    },
+    {
+      "hf_id": "google/t5-v1_1-xxl",
+      "downloads": 188659,
+      "likes": 150,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "google/owlvit-base-patch32",
+      "downloads": 179838,
+      "likes": 149,
+      "pipeline": "zero-shot-object-detection"
+    },
+    {
+      "hf_id": "google/gemma-1.1-2b-it",
+      "downloads": 175008,
+      "likes": 173,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "google/gemma-4-E2B-it-qat-w4a16-ct",
+      "downloads": 164228,
+      "likes": 5,
+      "pipeline": "any-to-any"
+    },
+    {
+      "hf_id": "google/gemma-2b",
+      "downloads": 146726,
+      "likes": 1200,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "google/siglip2-base-patch16-512",
+      "downloads": 145315,
+      "likes": 46,
+      "pipeline": "zero-shot-image-classification"
+    },
+    {
+      "hf_id": "google/reformer-crime-and-punishment",
+      "downloads": 142058,
+      "likes": 11,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "google/gemma-4-31B-it-qat-q4_0-unquantized-assistant",
+      "downloads": 141437,
+      "likes": 18,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "google/bert_for_seq_generation_L-24_bbc_encoder",
+      "downloads": 136415,
+      "likes": 1,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "google/rembert",
+      "downloads": 133869,
+      "likes": 23,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "google/mt5-large",
+      "downloads": 133033,
+      "likes": 107,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "google/flan-t5-xl",
+      "downloads": 130124,
+      "likes": 534,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "google/umt5-xxl",
+      "downloads": 122757,
+      "likes": 61,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "google/mt5-base",
+      "downloads": 118844,
+      "likes": 263,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "google/gemma-3-270m-it",
+      "downloads": 114897,
+      "likes": 596,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "google/timesfm-2.5-200m-transformers",
+      "downloads": 104562,
+      "likes": 109,
+      "pipeline": "time-series-forecasting"
+    },
+    {
+      "hf_id": "google/gemma-4-E4B-it-qat-w4a16-ct",
+      "downloads": 103215,
+      "likes": 7,
+      "pipeline": "any-to-any"
+    },
+    {
+      "hf_id": "google/metricx-24-hybrid-xl-v2p6",
+      "downloads": 102223,
+      "likes": 13,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "google/paligemma2-3b-ft-docci-448",
+      "downloads": 93538,
+      "likes": 15,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "google/siglip2-so400m-patch14-224",
+      "downloads": 93100,
+      "likes": 5,
+      "pipeline": "zero-shot-image-classification"
+    },
+    {
+      "hf_id": "google/gemma-2b-it",
+      "downloads": 92911,
+      "likes": 917,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "google/siglip2-base-patch16-384",
+      "downloads": 91545,
+      "likes": 12,
+      "pipeline": "zero-shot-image-classification"
+    },
+    {
+      "hf_id": "google/tapas-large-finetuned-sqa",
+      "downloads": 87753,
+      "likes": 7,
+      "pipeline": "table-question-answering"
+    },
+    {
+      "hf_id": "google/gemma-2-9b",
+      "downloads": 83509,
+      "likes": 713,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "google/vit-large-patch16-224",
+      "downloads": 82251,
+      "likes": 48,
+      "pipeline": "image-classification"
+    },
+    {
+      "hf_id": "google/canine-s",
+      "downloads": 80670,
+      "likes": 28,
+      "pipeline": "feature-extraction"
+    },
+    {
+      "hf_id": "google/siglip2-so400m-patch16-384",
+      "downloads": 79310,
+      "likes": 6,
+      "pipeline": "zero-shot-image-classification"
+    },
+    {
+      "hf_id": "google/gemma-3-12b-it-qat-q4_0-unquantized",
+      "downloads": 78429,
+      "likes": 127,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "google/translategemma-12b-it",
+      "downloads": 77283,
+      "likes": 308,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "google/gemma-3-4b-pt",
+      "downloads": 74788,
+      "likes": 155,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "google/siglip2-large-patch16-256",
+      "downloads": 69608,
+      "likes": 10,
+      "pipeline": "zero-shot-image-classification"
+    },
+    {
+      "hf_id": "google/vit-large-patch16-224-in21k",
+      "downloads": 65130,
+      "likes": 30,
+      "pipeline": "image-feature-extraction"
+    },
+    {
+      "hf_id": "google/bert_uncased_L-4_H-512_A-8",
+      "downloads": 65041,
+      "likes": 5,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "google/gemma-4-12B-it-assistant",
+      "downloads": 54962,
+      "likes": 90,
+      "pipeline": "any-to-any"
+    },
+    {
+      "hf_id": "google/owlv2-large-patch14-ensemble",
+      "downloads": 54156,
+      "likes": 40,
+      "pipeline": "zero-shot-object-detection"
+    },
+    {
+      "hf_id": "google/translategemma-4b-it",
+      "downloads": 50447,
+      "likes": 791,
+      "pipeline": "image-text-to-text"
+    }
+  ],
+  "DeepSeek": [
+    {
+      "hf_id": "deepseek-ai/DeepSeek-R1",
+      "downloads": 7032858,
+      "likes": 13411,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-R1-0528",
+      "downloads": 6218598,
+      "likes": 2453,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-V3.2",
+      "downloads": 3110077,
+      "likes": 1450,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-OCR-2",
+      "downloads": 2858709,
+      "likes": 996,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-V4-Flash",
+      "downloads": 2288468,
+      "likes": 1568,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-OCR",
+      "downloads": 2281274,
+      "likes": 3284,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-V4-Pro",
+      "downloads": 2245489,
+      "likes": 5028,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
+      "downloads": 1206341,
+      "likes": 612,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-V3-0324",
+      "downloads": 1094672,
+      "likes": 3132,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-V2-Lite-Chat",
+      "downloads": 1063372,
+      "likes": 141,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-V3",
+      "downloads": 1023276,
+      "likes": 4091,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/deepseek-vl2-tiny",
+      "downloads": 820766,
+      "likes": 248,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B",
+      "downloads": 757879,
+      "likes": 1569,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+      "downloads": 607213,
+      "likes": 1527,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/deepseek-coder-7b-instruct-v1.5",
+      "downloads": 606324,
+      "likes": 156,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+      "downloads": 552816,
+      "likes": 656,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+      "downloads": 460436,
+      "likes": 1078,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-V2-Lite",
+      "downloads": 401182,
+      "likes": 180,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "downloads": 368825,
+      "likes": 848,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-R1-Distill-Llama-8B",
+      "downloads": 340098,
+      "likes": 866,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/deepseek-coder-6.7b-instruct",
+      "downloads": 305308,
+      "likes": 500,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-V3.1",
+      "downloads": 243921,
+      "likes": 825,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-V3.2-Exp",
+      "downloads": 219842,
+      "likes": 990,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-R1-Distill-Llama-70B",
+      "downloads": 217501,
+      "likes": 780,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-V4-Flash-Base",
+      "downloads": 91579,
+      "likes": 249,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "deepseek-ai/deepseek-coder-6.7b-base",
+      "downloads": 56083,
+      "likes": 124,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/deepseek-llm-7b-chat",
+      "downloads": 53404,
+      "likes": 223,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/deepseek-coder-1.3b-instruct",
+      "downloads": 51690,
+      "likes": 169,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/deepseek-llm-7b-base",
+      "downloads": 43030,
+      "likes": 145,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/deepseek-moe-16b-base",
+      "downloads": 37716,
+      "likes": 151,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-V4-Pro-Base",
+      "downloads": 24061,
+      "likes": 299,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "deepseek-ai/deepseek-coder-1.3b-base",
+      "downloads": 18045,
+      "likes": 111,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-Prover-V2-7B",
+      "downloads": 17148,
+      "likes": 146,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-V2-Chat",
+      "downloads": 14488,
+      "likes": 462,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-V3.1-Terminus",
+      "downloads": 12278,
+      "likes": 365,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/deepseek-moe-16b-chat",
+      "downloads": 12277,
+      "likes": 158,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/Janus-Pro-1B",
+      "downloads": 11453,
+      "likes": 478,
+      "pipeline": "any-to-any"
+    },
+    {
+      "hf_id": "deepseek-ai/Janus-Pro-7B",
+      "downloads": 11085,
+      "likes": 3620,
+      "pipeline": "any-to-any"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-V3.1-Base",
+      "downloads": 9581,
+      "likes": 1010,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/deepseek-vl-7b-chat",
+      "downloads": 8992,
+      "likes": 271,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "deepseek-ai/deepseek-llm-67b-base",
+      "downloads": 8715,
+      "likes": 129,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/deepseek-coder-33b-instruct",
+      "downloads": 6604,
+      "likes": 577,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/deepseek-vl2-small",
+      "downloads": 6528,
+      "likes": 179,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-V2.5",
+      "downloads": 6169,
+      "likes": 734,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-Coder-V2-Instruct-0724",
+      "downloads": 6107,
+      "likes": 115,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-R1-Zero",
+      "downloads": 5814,
+      "likes": 958,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-V2",
+      "downloads": 5266,
+      "likes": 334,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-V3-Base",
+      "downloads": 5181,
+      "likes": 1696,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "deepseek-ai/deepseek-math-7b-instruct",
+      "downloads": 4643,
+      "likes": 152,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-Coder-V2-Instruct",
+      "downloads": 4312,
+      "likes": 689,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-Prover-V1.5-RL",
+      "downloads": 4040,
+      "likes": 65,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "deepseek-ai/deepseek-vl-1.3b-chat",
+      "downloads": 3731,
+      "likes": 71,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "deepseek-ai/deepseek-vl2",
+      "downloads": 3544,
+      "likes": 386,
+      "pipeline": "image-text-to-text"
+    },
+    {
+      "hf_id": "deepseek-ai/deepseek-math-7b-base",
+      "downloads": 3423,
+      "likes": 89,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-Coder-V2-Lite-Base",
+      "downloads": 3290,
+      "likes": 113,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-V2-Chat-0628",
+      "downloads": 3275,
+      "likes": 178,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/deepseek-math-7b-rl",
+      "downloads": 2614,
+      "likes": 97,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/deepseek-coder-33b-base",
+      "downloads": 2479,
+      "likes": 76,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-V3.2-Speciale",
+      "downloads": 2063,
+      "likes": 710,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/deepseek-llm-67b-chat",
+      "downloads": 2025,
+      "likes": 207,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/Janus-1.3B",
+      "downloads": 1621,
+      "likes": 597,
+      "pipeline": "any-to-any"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-Coder-V2-Base",
+      "downloads": 1371,
+      "likes": 81,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/JanusFlow-1.3B",
+      "downloads": 881,
+      "likes": 152,
+      "pipeline": "any-to-any"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-Prover-V2-671B",
+      "downloads": 713,
+      "likes": 830,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-Math-V2",
+      "downloads": 707,
+      "likes": 699,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/deepseek-coder-7b-base-v1.5",
+      "downloads": 699,
+      "likes": 50,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-V2.5-1210",
+      "downloads": 689,
+      "likes": 257,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/deepseek-coder-5.7bmqa-base",
+      "downloads": 535,
+      "likes": 10,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-Prover-V1.5-Base",
+      "downloads": 356,
+      "likes": 19,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-V3.2-Exp-Base",
+      "downloads": 349,
+      "likes": 67,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/deepseek-vl-7b-base",
+      "downloads": 196,
+      "likes": 65,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "deepseek-ai/deepseek-vl-1.3b-base",
+      "downloads": 159,
+      "likes": 56,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-Prover-V1.5-SFT",
+      "downloads": 133,
+      "likes": 14,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "deepseek-ai/ESFT-vanilla-lite",
+      "downloads": 116,
+      "likes": 20,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/ESFT-gate-intent-lite",
+      "downloads": 108,
+      "likes": 4,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/ESFT-token-translation-lite",
+      "downloads": 99,
+      "likes": 3,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/ESFT-gate-translation-lite",
+      "downloads": 85,
+      "likes": 4,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/ESFT-token-law-lite",
+      "downloads": 73,
+      "likes": 6,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/ESFT-gate-law-lite",
+      "downloads": 54,
+      "likes": 4,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/DeepSeek-Prover-V1",
+      "downloads": 54,
+      "likes": 12,
+      "pipeline": "unknown"
+    },
+    {
+      "hf_id": "deepseek-ai/ESFT-gate-code-lite",
+      "downloads": 53,
+      "likes": 3,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/ESFT-token-code-lite",
+      "downloads": 53,
+      "likes": 4,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/ESFT-token-intent-lite",
+      "downloads": 52,
+      "likes": 3,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/ESFT-token-math-lite",
+      "downloads": 52,
+      "likes": 4,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/ESFT-gate-summary-lite",
+      "downloads": 52,
+      "likes": 3,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/ESFT-token-summary-lite",
+      "downloads": 52,
+      "likes": 4,
+      "pipeline": "text-generation"
+    },
+    {
+      "hf_id": "deepseek-ai/ESFT-gate-math-lite",
+      "downloads": 51,
+      "likes": 3,
+      "pipeline": "text-generation"
+    }
+  ]
+}
